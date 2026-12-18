@@ -1,0 +1,11 @@
+/dist
+/node_modules
+*.tsbuildinfo
+.DS_Store
+npm-debug.log*
+
+# token va foydalanuvchi ma'lumotlari git'ga tushmasin
+.env
+/data/db.json
+/data/db.json.tmp
+/data/db.corrupt-*.json
