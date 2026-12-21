@@ -56,6 +56,7 @@ export class AppealsService {
       userId: user.id,
       userName: [user.firstName, user.lastName].filter(Boolean).join(' '),
       username: user.username,
+      phone: user.phone,
       category: draft.category,
       text: draft.text,
       attachment: draft.attachment,

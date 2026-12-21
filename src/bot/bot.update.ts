@@ -138,6 +138,22 @@ export class BotUpdate {
     await this.admin.broadcast(ctx, text);
   }
 
+  // ------------------------------------------------------------ kontakt
+  @On('contact')
+  async onContact(@Ctx() ctx: Context) {
+    const msg = ctx.message;
+    if (!msg || !('contact' in msg)) return;
+    const user = await this.users.touch(fromOf(ctx));
+    // boshqa odamning kontaktini o'ziniki qilib yubora olmasin
+    if (msg.contact.user_id !== user.id) {
+      await ctx.reply('⚠️ Iltimos, pastdagi “📱 Kontakt ulashish” tugmasi orqali o‘z raqamingizni yuboring.', mainKeyboard());
+      return;
+    }
+    await this.users.setPhone(user, msg.contact.phone_number);
+    await ctx.reply('✅ Rahmat! Raqamingiz saqlandi.', mainKeyboard());
+    if (!this.notify.isAdmin(user.id)) await this.notify.toAdmins(texts.contactToAdmin(user));
+  }
+
   // ------------------------------------------------------------ boshqa matnlar (ENG OXIRIDA!)
   @On('text')
   async onText(@Ctx() ctx: Context) {
@@ -154,7 +170,18 @@ export class BotUpdate {
       return;
     }
 
-    // 3) tushunarsiz xabar
-    await ctx.reply(texts.unknown(), mainKeyboard());
+    // 3) noma'lum buyruq yoki adminning reply'siz xabari
+    if (text.startsWith('/') || this.notify.isAdmin(user.id)) {
+      await ctx.reply(texts.unknown(), mainKeyboard());
+      return;
+    }
+
+    // 4) oddiy xabar: adminlarga kim yozgani bilan yuboriladi
+    if (text.length > 3500) {
+      await ctx.reply('⚠️ Xabar juda uzun (3500 belgigacha).');
+      return;
+    }
+    const delivered = await this.notify.toAdmins(texts.chatToAdmin(user, ctx.message!.message_id, text));
+    await ctx.reply(delivered > 0 ? '✅ Yuborildi, javobni shu yerda olasiz.' : '⚠️ Hozircha operator ulanmagan.', mainKeyboard());
   }
 }

@@ -63,6 +63,11 @@ export class UsersService {
     await this.storage.save();
   }
 
+  async setPhone(user: BotUser, phone: string): Promise<void> {
+    user.phone = phone.startsWith('+') ? phone : `+${phone}`;
+    await this.storage.save();
+  }
+
   async setBlocked(userId: number, blocked: boolean): Promise<void> {
     const user = this.find(userId);
     if (!user || user.blocked === blocked) return;

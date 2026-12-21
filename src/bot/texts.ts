@@ -14,6 +14,14 @@ export const STATUS_LABEL: Record<AppealStatus, string> = {
 
 const fullName = (u: { firstName: string; lastName?: string }) => escapeHtml([u.firstName, u.lastName].filter(Boolean).join(' '));
 
+/** Kim yozgani: ism, username, telefon */
+const userCard = (u: BotUser) =>
+  [
+    `👤 <a href="tg://user?id=${u.id}">${fullName(u)}</a>${u.username ? ` (@${escapeHtml(u.username)})` : ''}`,
+    `📱 ${u.phone ? escapeHtml(u.phone) : 'kontakt ulashilmagan'}`,
+    `🆔 <code>${u.id}</code>`,
+  ].join('\n');
+
 export const texts = {
   welcome: (name: string) =>
     [
@@ -34,6 +42,8 @@ export const texts = {
       '/profile — profil',
       '/help — shu yordam',
       '',
+      '💬 Oddiy xabar yozsangiz ham operatorga yetib boradi.',
+      '📱 Kontakt ulashish — telefon raqamingizni yuborish',
       'Murojaatga rasm yoki fayl ham biriktirishingiz mumkin 📎',
       ...(isAdmin
         ? [
@@ -50,6 +60,19 @@ export const texts = {
     ].join('\n'),
 
   unknown: () => '🤔 Tushunmadim. Murojaat yuborish uchun pastdagi “📝 Murojaat yuborish” tugmasini bosing yoki /help ni bosing.',
+
+  /** Adminga: oddiy xabar va uni kim yozgani. Birinchi qatordagi #u... orqali reply egasiga qaytadi */
+  chatToAdmin: (user: BotUser, messageId: number, text: string) =>
+    [
+      `💬 #u${user.id}_${messageId}`,
+      userCard(user),
+      '',
+      escapeHtml(text),
+      '',
+      '↩️ Javob berish uchun shu xabarga <b>reply</b> qiling.',
+    ].join('\n'),
+
+  contactToAdmin: (user: BotUser) => ['📱 <b>Kontakt ulashildi</b>', userCard(user)].join('\n'),
 
   chooseCategory: () => '📝 <b>Murojaat turini tanlang:</b>',
 
@@ -117,6 +140,7 @@ export const texts = {
       '',
       `Ism: <b>${fullName(user)}</b>`,
       user.username ? `Username: @${escapeHtml(user.username)}` : null,
+      user.phone ? `Telefon: ${escapeHtml(user.phone)}` : null,
       `ID: <code>${user.id}</code>`,
       `Ro'yxatdan o'tgan: ${formatDate(user.joinedAt)}`,
       '',
@@ -130,6 +154,7 @@ export const texts = {
     [
       `📨 <b>Murojaat №${a.id}</b> · ${CATEGORY_LABEL[a.category]}`,
       `👤 <a href="tg://user?id=${a.userId}">${escapeHtml(a.userName)}</a>${a.username ? ` (@${escapeHtml(a.username)})` : ''}`,
+      ...(a.phone ? [`📱 ${escapeHtml(a.phone)}`] : []),
       `🕐 ${formatDate(a.createdAt)}`,
       `📊 Holati: <b>${STATUS_LABEL[a.status]}</b>${a.replies.length ? ` · javoblar: ${a.replies.length}` : ''}`,
       `#m${a.id}`,

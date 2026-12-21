@@ -47,6 +47,15 @@ export class NotifyService {
     }
   }
 
+  /** Matnni barcha adminlarga yuboradi; nechtasiga yetganini qaytaradi */
+  async toAdmins(text: string): Promise<number> {
+    let delivered = 0;
+    for (const adminId of this.adminIds) {
+      if (await this.toUser(adminId, text)) delivered++;
+    }
+    return delivered;
+  }
+
   /** Yangi murojaatni barcha adminlarga yuboradi (biriktirilgan fayl bilan); nechtasiga yetganini qaytaradi */
   async appealToAdmins(appeal: Appeal): Promise<number> {
     let delivered = 0;

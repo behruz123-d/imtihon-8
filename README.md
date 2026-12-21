@@ -31,6 +31,8 @@ Bitta token bilan bir vaqtda faqat bitta nusxa ishlashi mumkin.
 | Admin | Kartochkaga **reply** qilib yozsa — javob foydalanuvchiga ketadi |
 | Himoya | 10 daqiqada 3 tadan ortiq murojaat yuborib bo'lmaydi (spamga qarshi) |
 
+**Oddiy suhbat:** foydalanuvchi yozgan xabar adminlarga ismi, username va telefoni bilan boradi; admin unga **reply** qilsa, javob foydalanuvchiga ketadi. **📱 Kontakt ulashish** tugmasi raqamni saqlaydi.
+
 **Admin buyruqlari:** `/open` — ochiq murojaatlar, `/appeal 12` — murojaatni ko'rish, `/stats` — statistika, `/broadcast Matn` — hammaga xabar.
 
 **Holatlar:** 🕐 Yangi → ⏳ Ko'rib chiqilmoqda → 💬 Javob berilgan (reply qilinganda) → ✅ Hal qilindi / ❌ Rad etildi.

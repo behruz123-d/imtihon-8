@@ -7,6 +7,7 @@ export const MENU = {
   mine: '📋 Murojaatlarim',
   profile: '👤 Profil',
   help: '❓ Yordam',
+  contact: '📱 Kontakt ulashish',
   cancel: '❌ Bekor qilish',
 } as const;
 
@@ -17,7 +18,7 @@ export const CATEGORY_LABEL: Record<AppealCategory, string> = {
   other: '📌 Boshqa',
 };
 
-export const mainKeyboard = () => Markup.keyboard([[MENU.send], [MENU.mine, MENU.profile], [MENU.help]]).resize();
+export const mainKeyboard = () => Markup.keyboard([[MENU.send], [MENU.mine, MENU.profile], [Markup.button.contactRequest(MENU.contact), MENU.help]]).resize();
 
 export const cancelKeyboard = () => Markup.keyboard([[MENU.cancel]]).resize();
 

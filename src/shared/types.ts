@@ -23,6 +23,7 @@ export interface BotUser {
   firstName: string;
   lastName?: string;
   username?: string;
+  phone?: string; // kontakt ulashgan bo'lsa
   state: UserState;
   draft?: AppealDraft;
   blocked: boolean; // bot bloklagan bo'lsa true (xabar yuborilmaydi)
@@ -41,6 +42,7 @@ export interface Appeal {
   userId: number;
   userName: string;
   username?: string;
+  phone?: string;
   category: AppealCategory;
   text: string;
   attachment?: Attachment;
